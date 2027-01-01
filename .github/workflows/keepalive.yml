@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: Ping keepalive table
         run: |
-          curl -s -f \
+          curl -v \
             "${{ secrets.SUPABASE_URL }}/rest/v1/keepalive?select=*&limit=1" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
             -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
